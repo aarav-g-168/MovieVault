@@ -406,6 +406,13 @@
     margin-left: auto;
   }
 
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
   .flex {
     display: flex;
   }
@@ -574,6 +581,14 @@
 
   .gap-20 {
     gap: calc(var(--spacing) * 20);
+  }
+
+  .gap-x-5 {
+    column-gap: calc(var(--spacing) * 5);
+  }
+
+  .gap-y-10 {
+    row-gap: calc(var(--spacing) * 10);
   }
 
   .truncate {
@@ -795,6 +810,10 @@
 
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
+  }
+
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
   }
 
   .py-6 {
@@ -1358,8 +1377,14 @@
   }
 
   @media (width >= 40rem) {
-    .sm\:gap-2 {
-      gap: calc(var(--spacing) * 2);
+    .sm\:gap-x-40 {
+      column-gap: calc(var(--spacing) * 40);
+    }
+  }
+
+  @media (width >= 40rem) {
+    .sm\:gap-y-10 {
+      row-gap: calc(var(--spacing) * 10);
     }
   }
 
@@ -1441,12 +1466,6 @@
   @media (width >= 64rem) {
     .lg\:flex {
       display: flex;
-    }
-  }
-
-  @media (width >= 64rem) {
-    .lg\:hidden {
-      display: none;
     }
   }
 

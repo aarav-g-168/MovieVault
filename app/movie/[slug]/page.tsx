@@ -37,7 +37,6 @@ export default function MovieDetails() {
         }
 
         const movieId = searchData.results[0].id;
-
         const detailsResponse = await fetch(
           `${TMDB_BASE_URL}/movie/${movieId}?api_key=${TMDB_API_KEY}&append_to_response=videos,credits,similar`
         );
@@ -66,7 +65,7 @@ export default function MovieDetails() {
         const providers = providerData.results[country]?.flatrate || [];
 
         console.log("Streaming Providers Data:", providerData);
-
+        console.log(process.env.NEXT_PUBLIC_TMDB_API_KEY);
         setStreamingProviders(providers);
       } catch (error) {
         console.error("Error fetching movie details:", error);
@@ -109,9 +108,9 @@ export default function MovieDetails() {
               <div className="w-full bg-gray-800 p-4 rounded-lg shadow-md">
                 <h2 className="text-xl font-semibold text-center mb-3">Available On</h2>
                 {streamingProviders && streamingProviders.length > 0 ? (
-                  <div className="grid grid-cols-2 sm:grid-cols-2 gap-20 sm:gap-2 justify-center items-center overflow-auto">
+                  <div className="grid grid-cols- sm:grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-40 sm:gap-y-10 justify-center items-center overflow-auto">
                     {streamingProviders.map((provider: any) => (
-                      <div key={provider.provider_id} className="flex flex-col place-items-center justify-center bg-gray-700 p-4 rounded-lg w-40 shadow-md">
+                      <div key={provider.provider_id} className="flex flex-col place-items-center justify-center bg-gray-700 py-4 px-3 rounded-lg w-40 shadow-md">
                         <Image
                           src={`https://image.tmdb.org/t/p/w200${provider.logo_path}`}
                           alt={provider.provider_name}
@@ -119,7 +118,7 @@ export default function MovieDetails() {
                           height={80}
                           className="rounded-md"
                         />
-                        <p className="text-sm font-semibold mt-2 text-center">{provider.provider_name}</p>
+                        <p className="text-sm font-semibold mt-2 text-center line-clamp-1">{provider.provider_name}</p>
                       </div>
                     ))}
                   </div>
